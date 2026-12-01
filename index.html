@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard Quiz App — CodeAlpha</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">⚡</span>
+        <div>
+          <h1>Flashcard Quiz</h1>
+          <p class="subtitle">Study smarter with interactive cards</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="shuffleBtn" class="btn btn-ghost" type="button" title="Shuffle current deck">
+          Shuffle
+        </button>
+        <button id="addCardBtn" class="btn btn-primary" type="button">
+          + Add Card
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="toolbar" aria-label="Deck controls">
+        <div class="category-filter">
+          <label for="categorySelect" class="sr-only">Filter by category</label>
+          <select id="categorySelect" class="select-input">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="progress-summary">
+          <span id="cardCounter">Card 0 of 0</span>
+          <span class="dot-sep" aria-hidden="true">•</span>
+          <span id="masteredCounter">0 Known</span>
+        </div>
+      </section>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <section id="studyArea" class="study-area" aria-live="polite">
+        <div id="flashcardContainer" class="flashcard-scene">
+          <article id="flashcard" class="flashcard" tabindex="0" aria-label="Flashcard">
+            <div class="card-face card-front">
+              <div class="card-top">
+                <span id="frontCategory" class="category-pill">General</span>
+                <span class="side-label">Question</span>
+              </div>
+              <p id="questionText" class="card-text">Loading cards...</p>
+              <span class="card-hint">Click card or press "Show Answer"</span>
+            </div>
+
+            <div class="card-face card-back">
+              <div class="card-top">
+                <span id="backCategory" class="category-pill pill-answer">Answer</span>
+                <span class="side-label">Back</span>
+              </div>
+              <p id="answerText" class="card-text"></p>
+              <div class="confidence-row">
+                <button id="markKnownBtn" class="btn btn-success btn-sm" type="button">
+                  ✓ Mark as Known
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <p class="empty-title">No flashcards in this view</p>
+          <p class="empty-desc">Add a new flashcard or switch to "All Categories" to continue studying.</p>
+          <button id="emptyAddBtn" class="btn btn-primary" type="button">+ Create Flashcard</button>
+        </div>
+
+        <div class="controls-bar">
+          <button id="prevBtn" class="btn btn-secondary" type="button">
+            ← Previous
+          </button>
+          <button id="toggleAnswerBtn" class="btn btn-accent" type="button">
+            Show Answer
+          </button>
+          <button id="nextBtn" class="btn btn-secondary" type="button">
+            Next →
+          </button>
+        </div>
+
+        <div class="card-manage-bar">
+          <button id="editCardBtn" class="btn btn-ghost btn-sm" type="button">
+            Edit Current Card
+          </button>
+          <button id="deleteCardBtn" class="btn btn-danger-ghost btn-sm" type="button">
+            Delete Card
+          </button>
+          <button id="resetDeckBtn" class="btn btn-ghost btn-sm" type="button">
+            Reset Defaults
+          </button>
+        </div>
+      </section>
+
+      <section class="deck-list-section">
+        <div class="deck-list-header">
+          <h2>All Cards in View (<span id="deckCount">0</span>)</h2>
+          <span class="keyboard-tip">Shortcuts: ← / → navigate · Space flip</span>
+        </div>
+        <ul id="deckList" class="deck-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Flashcard Modal -->
+  <div id="cardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Flashcard</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <form id="cardForm" class="modal-form">
+        <div class="form-group">
+          <label for="cardCategoryInput">Category</label>
+          <input
+            id="cardCategoryInput"
+            type="text"
+            placeholder="e.g., JavaScript, HTML/CSS, Mobile Dev"
+            maxlength="32"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="cardQuestionInput">Question (Front)</label>
+          <textarea
+            id="cardQuestionInput"
+            rows="3"
+            placeholder="Enter the question..."
+            maxlength="300"
+            required
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cardAnswerInput">Answer (Back)</label>
+          <textarea
+            id="cardAnswerInput"
+            rows="4"
+            placeholder="Enter the answer..."
+            maxlength="500"
+            required
+          ></textarea>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Flashcard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
